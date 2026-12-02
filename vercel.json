@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "{data/**,firebase-applet-config.json}",
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/index.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/api", "destination": "/api" },
+    { "source": "/api/(.*)", "destination": "/api?__vpath=/api/$1" },
+    { "source": "/uploads/(.*)", "destination": "/api?__vpath=/uploads/$1" },
+    { "source": "/sitemap.xml", "destination": "/api?__vpath=/sitemap.xml" },
+    { "source": "/robots.txt", "destination": "/api?__vpath=/robots.txt" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

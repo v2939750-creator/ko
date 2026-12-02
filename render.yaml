@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: zevrn
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSCODE
+        sync: false
+      - key: APP_URL
+        sync: false
+      # Optional: if you attach a Render Persistent Disk on a paid plan,
+      # uncomment the disk section below and set DATA_DIR=/var/data so SQLite
+      # orders, products, and uploaded images persist across deploys.
+      # - key: DATA_DIR
+      #   value: /var/data
+    # disk:
+    #   name: zevrn-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
